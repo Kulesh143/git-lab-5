@@ -1,0 +1,37 @@
+Q9.The value of Lambda is currently set to 1 in ex2_reg.m change it to different values to see that the training accuracy changes. Note that even though the training accuracy may be high when Lambda is lower, it may lead to overfitting. How do you explain the changes of training accuracy when Lambda is increased and decreased?
+
+ANSWER:
+
+When you change the regularization parameter, lambda, it affects how well the logistic regression model fits the training data by adding a penalty to the model's complexity. Here's what happens when lambda is increased or decreased:
+
+1. Low lambda (e.g., 0 or a small value):
+   - The model is less restricted and can fit the training data more closely. This often results in high training accuracy but can lead to overfitting. Overfitting means the model captures noise or random fluctuations in the training data, which makes it less effective at predicting new, unseen data.
+
+2. High lambda (e.g., 10 or 100):
+   - The model is more restricted and can't fit the training data as closely. This reduces the risk of overfitting but can cause underfitting. Underfitting happens when the model is too simple and can't capture important patterns in the data, leading to lower training accuracy.
+
+3. Moderate lambda (e.g., 1):
+   - A balanced value of lambda helps the model fit the training data reasonably well without overfitting. This balance generally leads to good performance on both training and unseen data.
+
+As lambda increases, training accuracy typically decreases because the model becomes more restricted, which helps prevent overfitting. However, if lambda is too low, training accuracy increases, but the model may overfit and perform poorly on new data. The best lambda value is one that balances the model's complexity, ensuring it neither overfits nor underfits.
+
+Q10.Change the C parameter to a larger value and smaller value respectively. Observe the resulting plots and take screenshots of them. Can you explain the variation in the output? Write your answer in a text file. Export the updated notebooks as html files. 
+
+ANSWER:
+
+The C parameter in logistic regression controls the strength of regularization applied to the model. Regularization is a technique used to prevent overfitting by penalizing large coefficients in the model. Here's a more detailed explanation of how varying the C parameter affects the output:
+
+Large C Value (e.g., C=1e6):
+
+A large C value means the model applies less regularization. When regularization is weak, the model is allowed to fit the training data more closely, including capturing noise and minor fluctuations in the data. This often leads to more complex decision boundaries, which may appear to tightly wrap around the training data points.
+The consequence of using a large C value is that while the model may perform very well on the training data, it might overfit, meaning it captures patterns that are specific to the training data and may not generalize well to new, unseen data. The model becomes sensitive to variations in the training set, which can reduce its predictive accuracy on test data.
+
+Small C Value (e.g., C=0.01):
+
+A small C value corresponds to stronger regularization. When regularization is strong, the model is more constrained and will have smaller coefficients. This constraint prevents the model from fitting the training data too closely, leading to simpler and smoother decision boundaries.
+While a small C value helps prevent overfitting, it can also lead to underfitting if the regularization is too strong. Underfitting occurs when the model is too simplistic and fails to capture important patterns in the data, which can result in poor performance even on the training data. The decision boundaries in this case are more generalized, which may not be flexible enough to separate classes effectively in more complex datasets.
+Conclusion:
+Balancing Act: The C parameter is crucial for balancing the trade-off between bias and variance. A large C reduces bias but increases variance (risk of overfitting), while a small C increases bias but reduces variance (risk of underfitting).
+Choosing C: The optimal value of C depends on the specific dataset and the problem at hand. Cross-validation is typically used to find the best C value that maximizes the model's generalization ability, ensuring that the model performs well on both training and unseen data.
+
+
